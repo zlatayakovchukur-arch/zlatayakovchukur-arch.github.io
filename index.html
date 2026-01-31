@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Приглашение на свадьбу" />
+  <title>Приглашение на свадьбу</title>
+
+  <!-- Шрифты: можно заменить на любые -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fbfaf8;
+      --card: rgba(255,255,255,.72);
+      --text: #1f2328;
+      --muted: #5c6670;
+      --line: rgba(31,35,40,.12);
+      --accent: #b48e6f;    /* основной акцент */
+      --accent2:#2f6f6b;    /* доп. акцент */
+      --shadow: 0 18px 60px rgba(0,0,0,.08);
+      --radius: 18px;
+      --max: 1020px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(900px 400px at 10% 0%, rgba(180,142,111,.16), transparent 65%),
+        radial-gradient(900px 400px at 90% 10%, rgba(47,111,107,.12), transparent 65%),
+        var(--bg);
+      font-family: Manrope, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.55;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px;}
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      background: rgba(251,250,248,.75);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:baseline; gap:10px;
+      font-family: "Playfair Display", serif;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .brand b{font-weight:600}
+    .brand small{font-family:Manrope, sans-serif; color:var(--muted)}
+    .navlinks{
+      display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end;
+      font-size:14px;
+    }
+    .navlinks a{
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{border-color:var(--line); background:rgba(255,255,255,.55)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.65);
+      box-shadow: 0 10px 35px rgba(0,0,0,.06);
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+    }
+    .btn.primary{
+      border-color: rgba(180,142,111,.35);
+      background: linear-gradient(180deg, rgba(180,142,111,.22), rgba(180,142,111,.10));
+    }
+    .btn:active{transform: translateY(1px)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      margin-top:22px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+      .nav{flex-wrap:wrap}
+      .navlinks{justify-content:flex-start}
+    }
+
+    .hero{
+      padding:34px 28px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.55);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-height: 360px;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(320px 220px at 20% 20%, rgba(180,142,111,.24), transparent 60%),
+        radial-gradient(340px 240px at 90% 40%, rgba(47,111,107,.18), transparent 65%),
+        radial-gradient(240px 240px at 50% 95%, rgba(180,142,111,.12), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    .hero > *{position:relative}
+    .kicker{
+      color:var(--muted);
+      font-size:14px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+    h1{
+      font-family:"Playfair Display", serif;
+      font-size:52px;
+      line-height:1.05;
+      margin:0 0 10px;
+      letter-spacing:.2px;
+    }
+    @media (max-width: 520px){
+      h1{font-size:40px}
+    }
+    .subtitle{
+      font-size:18px;
+      color:var(--muted);
+      margin:0 0 18px;
+      max-width: 46ch;
+    }
+
+    .heroRow{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+      margin-top: 14px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.6);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{padding:22px}
+    .card h2{
+      font-family:"Playfair Display", serif;
+      margin:0 0 10px;
+      font-size:26px;
+    }
+    .muted{color:var(--muted)}
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.55);
+      padding:10px 12px;
+      border-radius: 999px;
+      font-size:14px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+    }
+    .pill b{font-weight:600}
+    .divider{height:1px; background:var(--line); margin:16px 0}
+
+    .section{margin-top:18px}
+    .sectionTitle{
+      font-family:"Playfair Display", serif;
+      font-size:30px;
+      margin:26px 0 12px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:12px;
+    }
+    .event{
+      display:grid;
+      grid-template-columns: 92px 1fr;
+      gap:14px;
+      padding:14px 14px;
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.55);
+    }
+    .time{
+      font-weight:700;
+      color: rgba(31,35,40,.85);
+      letter-spacing:.02em;
+    }
+    .eventTitle{font-weight:700}
+    .eventDesc{color:var(--muted); font-size:14px; margin-top:4px}
+
+    .twoCols{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width: 820px){ .twoCols{grid-template-columns:1fr} }
+
+    .mapFrame{
+      width:100%;
+      height:320px;
+      border:0;
+      border-radius: 16px;
+      background: rgba(255,255,255,.35);
+    }
+
+    .countdown{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .cd{
+      min-width: 88px;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.55);
+      text-align:center;
+    }
+    .cd .n{font-size:26px; font-weight:800; font-family: "Playfair Display", serif;}
+    .cd .l{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em}
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.42);
+      display:none;
+      align-items:center; justify-content:center;
+      padding:18px;
+      z-index:100;
+    }
+    .modal{
+      width:min(720px, 100%);
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.2);
+      background: rgba(251,250,248,.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 25px 90px rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+    .modalHead{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+      padding:16px 18px;
+      border-bottom:1px solid var(--line);
+    }
+    .modalHead b{font-family:"Playfair Display", serif; font-size:20px}
+    .iconBtn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.6);
+      border-radius: 12px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    form{padding:18px}
+    .fields{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 680px){ .fields{grid-template-columns:1fr} }
+    label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      outline:none;
+      font: inherit;
+    }
+    textarea{min-height: 92px; resize: vertical;}
+    .formRow{margin-top:12px}
+    .formActions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin-top:14px;
+    }
+    .note{font-size:13px; color:var(--muted)}
+    footer{padding:34px 0 10px; color:var(--muted); font-size:13px}
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand" id="brand">
+          <b id="brandNames">Анна & Иван</b>
+          <small id="brandDate">20 июля 2026</small>
+        </div>
+
+        <div class="navlinks">
+          <a href="#details">Детали</a>
+          <a href="#program">Программа</a>
+          <a href="#dresscode">Дресс-код</a>
+          <a href="#location">Локация</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <a class="btn primary" href="#rsvp" id="openRsvpTop">RSVP</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="hero" aria-label="Приглашение">
+        <div class="kicker" id="heroKicker">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
+        <h1 id="heroTitle">Анна & Иван</h1>
+        <p class="subtitle" id="heroSubtitle">
+          Будем счастливы разделить с вами наш день. Приходите — будет тепло, красиво и очень по-нашему.
+        </p>
+
+        <div class="pillRow" aria-label="Ключевые детали">
+          <div class="pill"><b id="pillDate">20 июля 2026</b><span class="muted">•</span><span id="pillTime">16:30</span></div>
+          <div class="pill"><b id="pillCity">Калининград</b><span class="muted">•</span><span id="pillVenue">Веранда у озера</span></div>
+          <div class="pill"><span class="muted">RSVP до</span> <b id="pillRsvpDeadline">20 июня</b></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div>
+          <div class="muted" style="font-size:14px">До свадьбы осталось</div>
+          <div class="countdown" id="countdown" aria-label="Обратный отсчет">
+            <div class="cd"><div class="n" id="cdD">—</div><div class="l">дней</div></div>
+            <div class="cd"><div class="n" id="cdH">—</div><div class="l">часов</div></div>
+            <div class="cd"><div class="n" id="cdM">—</div><div class="l">минут</div></div>
+          </div>
+
+          <div class="heroRow">
+            <button class="btn primary" id="openRsvp">Подтвердить присутствие</button>
+            <a class="btn" id="addToCal" href="#" download>Добавить в календарь</a>
+            <a class="btn" id="copyAddress" href="#">Скопировать адрес</a>
+          </div>
+          <div class="note" id="heroNote" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <aside class="card" id="details">
+        <div class="inner">
+          <h2>Детали</h2>
+          <div class="muted" id="detailsText">
+            Сбор гостей на welcome-зоне, затем церемония, ужин и танцы. Будет фотограф и лёгкий дресс-код.
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="pillRow">
+            <div class="pill"><span class="muted">Формат:</span> <b id="format">церемония + ужин</b></div>
+            <div class="pill"><span class="muted">Дети:</span> <b id="kidsPolicy">можно</b></div>
+            <div class="pill"><span class="muted">Подарки:</span> <b id="giftsPolicy">без цветов</b></div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="muted" style="font-size:13px">Контакты организатора / свидетеля</div>
+          <div style="margin-top:8px">
+            <div><b id="contactName">Мария</b></div>
+            <div class="muted">
+              <a href="#" id="contactPhone">+7 (900) 000-00-00</a> •
+              <a href="#" id="contactTelegram">Telegram</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section" id="program">
+      <div class="sectionTitle">Программа</div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="section twoCols" id="dresscode">
+      <div class="card">
+        <div class="inner">
+          <h2>Дресс-код</h2>
+          <div class="muted" id="dressText">
+            Нам будет приятно, если вы поддержите спокойную палитру: бежевый, молочный, коричневый, приглушённый зелёный.
+          </div>
+
+          <div class="pillRow" id="palettePills" aria-label="Палитра"></div>
+          <div class="divider"></div>
+
+          <div class="note" id="dressNote">
+            Если сомневаетесь — приходите в том, в чём вам комфортно. Главное — вы.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="location">
+        <div class="inner">
+          <h2>Локация</h2>
+          <div class="muted">
+            <div><b id="locVenue">Веранда у озера</b></div>
+            <div id="locAddress">Улица Примерная, 10</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Карта: проще всего вставить embed из Google/Yandex; по умолчанию заглушка -->
+          <iframe class="mapFrame" id="mapFrame" title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="divider"></div>
+          <div class="note" id="parkingNote">Парковка есть рядом с площадкой.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="sectionTitle">FAQ</div>
+      <div class="card">
+        <div class="inner" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="rsvp">
+      <div class="sectionTitle">RSVP</div>
+      <div class="card">
+        <div class="inner">
+          <div class="muted">
+            Нажмите кнопку и заполните короткую форму (1–2 минуты). Это поможет нам всё организовать.
+          </div>
+          <div class="heroRow" style="margin-top:14px">
+            <button class="btn primary" id="openRsvpBottom">Открыть форму RSVP</button>
+          </div>
+          <div class="note" id="rsvpAltNote" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footerText"></footer>
+  </main>
+
+  <!-- Modal RSVP -->
+  <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="RSVP">
+    <div class="modal">
+      <div class="modalHead">
+        <b>Подтверждение присутствия</b>
+        <button class="iconBtn" id="closeModal" aria-label="Закрыть">✕</button>
+      </div>
+
+      <form id="rsvpForm">
+        <div class="fields">
+          <div>
+            <label for="name">Имя и фамилия</label>
+            <input id="name" name="name" placeholder="Например: Елена Петрова" required />
+          </div>
+
+          <div>
+            <label for="attendance">Вы будете?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="" selected disabled>Выберите вариант</option>
+              <option value="yes">Да, с радостью приду</option>
+              <option value="no">К сожалению, не смогу</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guests">Сколько вас будет?</label>
+            <select id="guests" name="guests">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="food">Предпочтения по еде</label>
+            <select id="food" name="food">
+              <option value="none" selected>Нет</option>
+              <option value="vegetarian">Вегетарианское</option>
+              <option value="no_fish">Без рыбы</option>
+              <option value="no_meat">Без мяса</option>
+              <option value="allergy">Аллергии (укажу ниже)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="formRow">
+          <label for="comment">Комментарий / аллергии / пожелания</label>
+          <textarea id="comment" name="comment" placeholder="Например: аллергия на орехи, не пью алкоголь и т.д."></textarea>
+        </div>
+
+        <div class="formActions">
+          <button class="btn primary" type="submit">Отправить</button>
+          <button class="btn" type="button" id="fillTelegram">Отправить в Telegram вместо формы</button>
+          <div class="note" id="formStatus"></div>
+        </div>
+
+        <div class="note" style="margin-top:10px">
+          Мы используем ответы только для организации свадьбы.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // 1) НАСТРОЙКИ (замени на свои)
+    // =========================
+    const CONFIG = {
+      coupleNames: "Анна & Иван",
+      dateText: "20 июля 2026",
+      // ISO-дату и время укажи точно (для отсчёта):
+      weddingDateTimeISO: "2026-07-20T16:30:00+03:00",
+
+      city: "Калининград",
+      venue: "Веранда у озера",
+      address: "Улица Примерная, 10",
+      parkingNote: "Парковка есть рядом с площадкой.",
+
+      rsvpDeadlineText: "20 июня",
+      heroSubtitle: "Будем счастливы разделить с вами наш день. Приходите — будет тепло, красиво и очень по-нашему.",
+      heroNote: "Пожалуйста, подтвердите присутствие — это очень поможет нам с организацией.",
+
+      detailsText: "Сбор гостей на welcome-зоне, затем церемония, ужин и танцы. Будет фотограф и лёгкий дресс-код.",
+      format: "церемония + ужин",
+      kidsPolicy: "можно",
+      giftsPolicy: "без цветов (лучше открытка/вино/сертификат)",
+
+      contact: {
+        name: "Мария",
+        phoneDisplay: "+7 (900) 000-00-00",
+        phoneHref: "tel:+79000000000",
+        telegramText: "@maria",
+        telegramHref: "https://t.me/maria"
+      },
+
+      program: [
+        { time: "16:30", title: "Сбор гостей", desc: "Welcome-зона, лёгкие напитки, знакомимся и обнимаемся." },
+        { time: "17:15", title: "Церемония", desc: "Самая важная часть дня." },
+        { time: "18:00", title: "Ужин", desc: "Тосты, еда, разговоры." },
+        { time: "20:30", title: "Танцы", desc: "Музыка, сюрпризы, много радости." },
+        { time: "23:00", title: "Финал", desc: "Тёплое завершение вечера." }
+      ],
+
+      dressText: "Нам будет приятно, если вы поддержите спокойную палитру: бежевый, молочный, коричневый, приглушённый зелёный.",
+      palette: [
+        { name: "Молочный", hex: "#F4F0E8" },
+        { name: "Бежевый",  hex: "#E3D2BF" },
+        { name: "Карамель", hex: "#B48E6F" },
+        { name: "Шалфей",   hex: "#8AA79E" }
+      ],
+      dressNote: "Если сомневаетесь — приходите в том, в чём вам комфортно. Главное — вы.",
+
+      // Карта: вставь src embed (Google/Yandex). Если пусто — покажется заглушка.
+      mapEmbedSrc: "",
+
+      faq: [
+        { q: "Во сколько приезжать?", a: "Лучше быть к началу сбора гостей — так вы точно ничего не пропустите." },
+        { q: "Можно ли взять +1?", a: "Да, укажите количество гостей в RSVP, если это актуально." },
+        { q: "Будет ли трансфер?", a: "Пока не планируем, но при необходимости напишем отдельно." },
+        { q: "Что с подарками?", a: "Нам важнее ваше присутствие. Если хотите подарить — лучше без цветов." }
+      ],
+
+      // RSVP: вариант 1 — отправка в Telegram (работает сразу)
+      rsvpTelegramReceiver: "maria", // username без @
+
+      // RSVP: вариант 2 — отправка на сервер (нужно свой endpoint). Оставь пустым, если не используешь.
+      rsvpEndpoint: "",
+
+      footer: "С любовью, Анна и Иван"
+    };
+
+    // =========================
+    // 2) РЕНДЕР
+    // =========================
+    const $ = (id) => document.getElementById(id);
+
+    function setText(id, value){ const el=$(id); if(el) el.textContent = value; }
+    function setHref(id, href){ const el=$(id); if(el) el.href = href; }
+
+    function render(){
+      setText("brandNames", CONFIG.coupleNames);
+      setText("brandDate", CONFIG.dateText);
+
+      setText("heroTitle", CONFIG.coupleNames);
+      setText("heroSubtitle", CONFIG.heroSubtitle);
+      setText("pillDate", CONFIG.dateText);
+      setText("pillTime", new Date(CONFIG.weddingDateTimeISO).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}));
+      setText("pillCity", CONFIG.city);
+      setText("pillVenue", CONFIG.venue);
+      setText("pillRsvpDeadline", CONFIG.rsvpDeadlineText);
+      setText("heroNote", CONFIG.heroNote);
+
+      setText("detailsText", CONFIG.detailsText);
+      setText("format", CONFIG.format);
+      setText("kidsPolicy", CONFIG.kidsPolicy);
+      setText("giftsPolicy", CONFIG.giftsPolicy);
+
+      setText("contactName", CONFIG.contact.name);
+      setText("contactPhone", CONFIG.contact.phoneDisplay);
+      setHref("contactPhone", CONFIG.contact.phoneHref);
+      setText("contactTelegram", CONFIG.contact.telegramText);
+      setHref("contactTelegram", CONFIG.contact.telegramHref);
+
+      setText("locVenue", CONFIG.venue);
+      setText("locAddress", CONFIG.address);
+      setText("parkingNote", CONFIG.parkingNote);
+
+      setText("dressText", CONFIG.dressText);
+      setText("dressNote", CONFIG.dressNote);
+
+      // Timeline
+      const timeline = $("timeline");
+      timeline.innerHTML = "";
+      CONFIG.program.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "event";
+        div.innerHTML = `
+          <div class="time">${escapeHtml(item.time)}</div>
+          <div>
+            <div class="eventTitle">${escapeHtml(item.title)}</div>
+            <div class="eventDesc">${escapeHtml(item.desc || "")}</div>
+          </div>`;
+        timeline.appendChild(div);
+      });
+
+      // Palette pills
+      const palette = $("palettePills");
+      palette.innerHTML = "";
+      CONFIG.palette.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "pill";
+        el.innerHTML = `
+          <span style="width:14px;height:14px;border-radius:999px;background:${p.hex};border:1px solid rgba(0,0,0,.08);display:inline-block"></span>
+          <span>${escapeHtml(p.name)}</span>`;
+        palette.appendChild(el);
+      });
+
+      // FAQ
+      const faq = $("faqList");
+      faq.innerHTML = "";
+      CONFIG.faq.forEach(item => {
+        const block = document.createElement("div");
+        block.style.padding = "10px 0";
+        block.innerHTML = `
+          <div style="font-weight:700">${escapeHtml(item.q)}</div>
+          <div class="muted" style="margin-top:6px">${escapeHtml(item.a)}</div>
+          <div class="divider"></div>`;
+        faq.appendChild(block);
+      });
+
+      // Map
+      const map = $("mapFrame");
+      if(CONFIG.mapEmbedSrc && CONFIG.mapEmbedSrc.trim()){
+        map.src = CONFIG.mapEmbedSrc.trim();
+      }else{
+        // Заглушка (не требует внешних сервисов)
+        map.srcdoc = `
+          <html><body style="margin:0;display:flex;align-items:center;justify-content:center;height:100%;
+          font-family:system-ui;background:rgba(255,255,255,.35);color:#5c6670;">
+            <div style="text-align:center;padding:18px">
+              <div style="font-weight:700;margin-bottom:6px">Карта</div>
+              <div style="max-width:44ch">Вставьте embed-ссылку в <b>CONFIG.mapEmbedSrc</b>, чтобы показать маршрут.</div>
+            </div>
+          </body></html>`;
+      }
+
+      // Footer
+      setText("footerText", CONFIG.footer);
+
+      // RSVP alt note
+      $("rsvpAltNote").textContent = `Если удобнее — напишите организатору в Telegram: @${CONFIG.rsvpTelegramReceiver}`;
+
+      // Copy address
+      $("copyAddress").addEventListener("click", async (e) => {
+        e.preventDefault();
+        try{
+          await navigator.clipboard.writeText(`${CONFIG.venue}, ${CONFIG.address}`);
+          toast("Адрес скопирован");
+        }catch{
+          toast("Не получилось скопировать. Скопируйте вручную: " + `${CONFIG.venue}, ${CONFIG.address}`);
+        }
+      });
+
+      // Calendar .ics
+      const ics = buildICS({
+        title: `Свадьба: ${CONFIG.coupleNames}`,
+        startISO: CONFIG.weddingDateTimeISO,
+        durationMinutes: 6*60,
+        location: `${CONFIG.venue}, ${CONFIG.address}`,
+        description: `RSVP до ${CONFIG.rsvpDeadlineText}.`
+      });
+      const blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
+      $("addToCal").href = URL.createObjectURL(blob);
+      $("addToCal").download = "wedding.ics";
+    }
+
+    // =========================
+    // 3) МОДАЛКА RSVP + ОТПРАВКА
+    // =========================
+    const overlay = $("modalOverlay");
+    const openers = [$("openRsvp"), $("openRsvpTop"), $("openRsvpBottom")].filter(Boolean);
+
+    openers.forEach(btn => btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal();
+    }));
+
+    $("closeModal").addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => { if(e.target === overlay) closeModal(); });
+
+    function openModal(){
+      overlay.style.display = "flex";
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("name").focus(), 0);
+    }
+    function closeModal(){
+      overlay.style.display = "none";
+      document.body.style.overflow = "";
+      $("formStatus").textContent = "";
+    }
+
+    // Telegram fallback
+    $("fillTelegram").addEventListener("click", () => {
+      const payload = collectForm();
+      const text =
+`RSVP
+Имя: ${payload.name}
+Буду: ${payload.attendance}
+Гостей: ${payload.guests}
+Еда: ${payload.food}
+Комментарий: ${payload.comment || "—"}`;
+      const url = `https://t.me/${CONFIG.rsvpTelegramReceiver}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Submit
+    $("rsvpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = $("formStatus");
+      status.textContent = "Отправляем…";
+
+      const payload = collectForm();
+
+      // Если нет endpoint — просто показываем "успех" и предлагаем Telegram
+      if(!CONFIG.rsvpEndpoint){
+        status.textContent = "Готово. Если хотите, отправьте подтверждение организатору в Telegram (кнопка рядом).";
+        toast("Форма заполнена");
+        return;
+      }
+
+      try{
+        const res = await fetch(CONFIG.rsvpEndpoint, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error("Bad response");
+        status.textContent = "Спасибо! Мы получили ваш ответ.";
+        toast("RSVP отправлено");
+      }catch(err){
+        status.textContent = "Не удалось отправить. Воспользуйтесь отправкой в Telegram.";
+      }
+    });
+
+    function collectForm(){
+      const name = $("name").value.trim();
+      const attendance = $("attendance").value;
+      const guests = $("guests").value;
+      const food = $("food").value;
+      const comment = $("comment").value.trim();
+
+      return {
+        name,
+        attendance,
+        guests,
+        food,
+        comment,
+        timestamp: new Date().toISOString()
+      };
+    }
+
+    // =========================
+    // 4) COUNTDOWN
+    // =========================
+    function tick(){
+      const t = new Date(CONFIG.weddingDateTimeISO).getTime();
+      const now = Date.now();
+      let diff = Math.max(0, t - now);
+
+      const days = Math.floor(diff / (1000*60*60*24));
+      diff -= days * (1000*60*60*24);
+      const hours = Math.floor(diff / (1000*60*60));
+      diff -= hours * (1000*60*60);
+      const minutes = Math.floor(diff / (1000*60));
+
+      setText("cdD", String(days));
+      setText("cdH", String(hours).padStart(2,"0"));
+      setText("cdM", String(minutes).padStart(2,"0"));
+    }
+
+    // =========================
+    // 5) HELPERS
+    // =========================
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[s]));
+    }
+
+    function buildICS({title,startISO,durationMinutes,location,description}){
+      // Простая генерация .ics
+      const start = new Date(startISO);
+      const end = new Date(start.getTime() + durationMinutes*60*1000);
+
+      const fmt = (d) => {
+        // UTC формат: YYYYMMDDTHHMMSSZ
+        const pad=(n)=>String(n).padStart(2,"0");
+        return d.getUTCFullYear()
+          + pad(d.getUTCMonth()+1)
+          + pad(d.getUTCDate())
+          + "T"
+          + pad(d.getUTCHours())
+          + pad(d.getUTCMinutes())
+          + pad(d.getUTCSeconds())
+          + "Z";
+      };
+
+      const uid = `${Math.random().toString(16).slice(2)}@wedding`;
+      return [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invite//RU//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        `SUMMARY:${escapeICS(title)}`,
+        `LOCATION:${escapeICS(location)}`,
+        `DESCRIPTION:${escapeICS(description)}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+    }
+
+    function escapeICS(s){
+      return String(s)
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
+    function toast(text){
+      // маленький "тост" без библиотек
+      const t = document.createElement("div");
+      t.textContent = text;
+      t.style.position = "fixed";
+      t.style.left = "50%";
+      t.style.bottom = "18px";
+      t.style.transform = "translateX(-50%)";
+      t.style.padding = "10px 14px";
+      t.style.borderRadius = "999px";
+      t.style.border = "1px solid rgba(31,35,40,.14)";
+      t.style.background = "rgba(251,250,248,.92)";
+      t.style.backdropFilter = "blur(8px)";
+      t.style.boxShadow = "0 18px 60px rgba(0,0,0,.18)";
+      t.style.zIndex = "999";
+      document.body.appendChild(t);
+      setTimeout(()=>{ t.style.opacity="0"; t.style.transition="opacity .25s"; }, 1600);
+      setTimeout(()=>{ t.remove(); }, 1900);
+    }
+
+    // Smooth anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",(e)=>{
+        const id = a.getAttribute("href");
+        if(!id || id === "#") return;
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+
+    render();
+    tick();
+    setInterval(tick, 1000*15);
+  </script>
+</body>
+</html>
